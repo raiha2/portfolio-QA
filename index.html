@@ -1,0 +1,480 @@
+name=index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Portfolio - Raiha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        nav h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Styles */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 1rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about-content {
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .highlight-box strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Education Section */
+        .education-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .education-item h3 {
+            color: #667eea;
+        }
+
+        .degree {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .university {
+            color: #666;
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        .gpa {
+            background: #e8eaf6;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border-top: 4px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: #555;
+        }
+
+        .skill-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-left: 4px solid #764ba2;
+            border-radius: 4px;
+        }
+
+        .experience-item h3 {
+            color: #764ba2;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .company {
+            color: #667eea;
+            margin-top: 0.3rem;
+        }
+
+        .duration {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .responsibilities {
+            margin-top: 1rem;
+            color: #555;
+        }
+
+        .responsibilities li {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <nav class="container">
+            <h1>Raiha's QA Portfolio</h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1>Quality Assurance Professional</h1>
+            <p>Dedicated SQA Specialist with expertise in manual testing, systems evaluation, and QA process optimization</p>
+            <button class="cta-button">Get In Touch</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>I am a passionate Quality Assurance professional with a strong foundation in Software Quality Assurance and comprehensive experience in manual testing, systems evaluation, and QA process optimization. With a proven track record of excellence in both academic and professional settings, I am committed to delivering high-quality testing solutions and ensuring robust software reliability.</p>
+                
+                <div class="about-highlights">
+                    <div class="highlight-box">
+                        <strong>3.9 GPA</strong>
+                        Outstanding Academic Performance
+                    </div>
+                    <div class="highlight-box">
+                        <strong>6 Weeks</strong>
+                        Intensive SQA Internship
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Fiverr Professional</strong>
+                        Manual SQA Testing Service
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <h3 class="degree">Bachelor of Science in Computer Science (BSCS)</h3>
+                <p class="university">National University of Modern Languages (NUML)</p>
+                <span class="gpa">Cumulative GPA: 3.9</span>
+                
+                <h4 style="margin-top: 1.5rem; color: #764ba2;">Final Year Project (FYP)</h4>
+                <p style="margin-top: 0.5rem; color: #555;">
+                    <strong>Flutter Mobile Application with AI Classification & IoT Integration</strong><br>
+                    Successfully completed a year-long undergraduate project developing a sophisticated Flutter mobile application integrated with advanced AI classification models and an IoT gas sensor module. This comprehensive project demonstrated expertise in mobile application development, artificial intelligence implementation, and IoT systems integration.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Testing Methodologies</h4>
+                    <ul class="skill-list">
+                        <li>Manual Testing</li>
+                        <li>Test Case Design</li>
+                        <li>System Testing</li>
+                        <li>Bug Reporting</li>
+                        <li>Test Documentation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Technical Skills</h4>
+                    <ul class="skill-list">
+                        <li>Flutter Development</li>
+                        <li>AI/ML Fundamentals</li>
+                        <li>IoT Systems</li>
+                        <li>Mobile Applications</li>
+                        <li>Systems Evaluation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Professional Competencies</h4>
+                    <ul class="skill-list">
+                        <li>Problem Solving</li>
+                        <li>Attention to Detail</li>
+                        <li>Documentation</li>
+                        <li>Team Collaboration</li>
+                        <li>Process Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Experience</h2>
+            
+            <div class="experience-item">
+                <h3 class="job-title">SQA Intern - Systems Department</h3>
+                <p class="company">Oil and Gas Development Company Limited (OGDCL)</p>
+                <p class="duration">6-Week Technical Internship</p>
+                <div class="responsibilities">
+                    <p><strong>Key Responsibilities & Achievements:</strong></p>
+                    <ul>
+                        <li>Conducted comprehensive manual testing across multiple systems and applications</li>
+                        <li>Executed rigorous system evaluation protocols to identify and document defects</li>
+                        <li>Rotated through various testing phases including functional and systems testing</li>
+                        <li>Collaborated with development teams to validate software quality and reliability</li>
+                        <li>Documented test cases and maintained detailed bug reports for issue tracking</li>
+                        <li>Participated in QA processes and contributed to continuous process improvement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <h3 class="job-title">Freelance SQA Testing Specialist</h3>
+                <p class="company">Fiverr - Professional Service Provider</p>
+                <p class="duration">Ongoing</p>
+                <div class="responsibilities">
+                    <p><strong>Services & Accomplishments:</strong></p>
+                    <ul>
+                        <li>Designed and launched a professional manual SQA testing service platform</li>
+                        <li>Provide comprehensive manual testing for web and mobile applications</li>
+                        <li>Deliver detailed test reports and actionable quality assurance feedback</li>
+                        <li>Build and maintain strong client relationships through consistent quality delivery</li>
+                        <li>Execute specialized testing including functional, UI/UX, and usability testing</li>
+                        <li>Maintain high service standards and reliability for diverse client projects</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Raiha's QA Portfolio. All rights reserved.</p>
+        <p>Quality Assurance Professional | Software Testing Specialist</p>
+        <div class="social-links">
+            <a href="#linkedin">LinkedIn</a>
+            <a href="#github">GitHub</a>
+            <a href="#fiverr">Fiverr</a>
+            <a href="#email">Email</a>
+        </div>
+    </footer>
+</body>
+</html>
